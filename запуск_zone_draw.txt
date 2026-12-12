@@ -1,0 +1,1 @@
+python parking_zone_draw_tool_debug_v3.py --map outputs/final_parking_map.html --out data/map/parking_allowed_zones.geojson

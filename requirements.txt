@@ -1,0 +1,18 @@
+numpy
+scipy
+pandas
+opencv-python
+tqdm
+folium
+scikit-learn
+PyYAML
+# Heavy ML dependencies below depend on your system/CUDA/MPS/Python version.
+# Install them according to your environment:
+# torch
+# torchvision
+# detectron2
+# pytorch3d
+# fvcore
+# iopath
+# yacs
+# cubercnn / Omni3D repository should be available at external/omni3d_repo

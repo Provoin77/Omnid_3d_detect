@@ -1,0 +1,30 @@
+%YAML:1.0
+---
+deviceType: Camera
+K: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1305., 0., 4.7289999999999998e+02, 0., 1305.,
+       2.6519999999999999e+02, 0., 0., 1. ]
+D: !!opencv-matrix
+   rows: 5
+   cols: 1
+   dt: d
+   data: [ 0., 0., 0., 0., 0. ]
+r: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [ -6.9632802617268827e-02, -1.0499999999999999e-02,
+       6.3158824216865564e-03 ]
+t: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [ 3.7375369807012970e-01, -3.2000000000000001e-01,
+       2.2630221720086339e+00 ]
+sz: [ 960, 540 ]
+remapped:
+   []
+dm: simple
