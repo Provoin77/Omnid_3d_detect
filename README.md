@@ -10,7 +10,7 @@
 | Покадровый | `main_pipeline2.py` | `build_map2.py` | `final_parking_map_single_frame.html` |
 | Гибридный | `main_pipeline3.py` | `build_map3.py` | `final_parking_map_hybrid.html` |
 
-Гибридный режим сопоставляет кластеры покадровых наблюдений с трекингом. Скрипты `main_pipeline2.py` и `main_pipeline3.py` по умолчанию вызывают построение карты после обработки. Любой скрипт построения карты можно вызвать отдельно по сохранённому JSON. Карты и метрики сохраняются в `outputs/`.
+Гибридный режим сопоставляет кластеры покадровых наблюдений с трекингом. В покадровом режиме радиус кластеризации в `build_map2.py` составляет 2,5 м. Каждый скрипт `main_pipeline*.py` по умолчанию строит соответствующую карту после обработки. Скрипты построения карт можно запускать отдельно по сохранённому JSON. Карты и метрики сохраняются в `outputs/`.
 
 ## Подготовка данных и среды
 
@@ -37,6 +37,8 @@ python main_pipeline3.py
 Просмотреть результат можно в `outputs/final_parking_map_hybrid.html`. Если JSON уже сохранён и требуется лишь перестроить карту, запустите `python build_map3.py`.
 
 Для разметки нового участка используйте `parking_zone_draw_tool_debug_v3.py` и HTML-карту с маршрутом. Для быстрой проверки на нескольких кадрах задайте `MAX_FRAMES_PER_VIDEO` в выбранном скрипте обработки.
+
+Чтобы построить карту по трекингу до разметки полигонов, запустите `python build_map_not_polygons.py` с готовым `data/json_db/parking_detections.json` и GPS-телеметрией.
 
 ```bash
 python parking_zone_draw_tool_debug_v3.py --map outputs/final_parking_map.html --out data/map/parking_allowed_zones.geojson

@@ -65,6 +65,11 @@ MAX_FRAMES_PER_VIDEO: Optional[int] = None  # e.g. 200 for quick tests, None for
 SHOW_WINDOW = False
 OUTPUT_FPS = 10.0
 
+# Top-left black status/debug block in the saved processed video.
+# True  = draw the black rectangle with overlay values.
+# False = do not draw this block into PROCESSED_VIDEO_PATH.
+SHOW_VIDEO_STATUS_OVERLAY = False
+
 # Dynamic GPS debug map.
 # This creates a second video with a top-down map-like view, so you can compare
 # camera detections with projected GPS positions frame by frame.
@@ -1044,21 +1049,23 @@ def classify_traffic(detections: List[Dict[str, Any]]) -> Dict[str, Dict[str, in
 
 def draw_traffic_overlay(img: np.ndarray, traffic_stats: Dict[str, Dict[str, int | str]], saved_count: int) -> None:
     h, w = img.shape[:2]
-    cv2.rectangle(img, (8, 8), (min(w - 8, 560), 112), (0, 0, 0), -1)
-    cv2.putText(img, f"overlay ON | map depth <= {PARKING_MAP_Z_MAX_M:.0f}m | corridor + traffic", (18, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 2)
-    cv2.putText(img, f"saved detections: {saved_count}", (18, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 2)
 
-    y = 80
-    for side in ("left", "right"):
-        st = traffic_stats[side]
-        state = str(st["traffic_state"]).upper()
-        color = HEAVY_BGR if state == "HEAVY" else (180, 255, 180)
-        text = (
-            f"{side.upper()}: {state} | veh={st['vehicle_count']} "
-            f"road={st['road_count']} park={st['parking_count']}"
-        )
-        cv2.putText(img, text, (18, y), cv2.FONT_HERSHEY_SIMPLEX, 0.58, color, 2)
-        y += 25
+    if SHOW_VIDEO_STATUS_OVERLAY:
+        cv2.rectangle(img, (8, 8), (min(w - 8, 560), 112), (0, 0, 0), -1)
+        cv2.putText(img, f"overlay ON | map depth <= {PARKING_MAP_Z_MAX_M:.0f}m | corridor + traffic", (18, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 2)
+        cv2.putText(img, f"saved detections: {saved_count}", (18, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 2)
+
+        y = 80
+        for side in ("left", "right"):
+            st = traffic_stats[side]
+            state = str(st["traffic_state"]).upper()
+            color = HEAVY_BGR if state == "HEAVY" else (180, 255, 180)
+            text = (
+                f"{side.upper()}: {state} | veh={st['vehicle_count']} "
+                f"road={st['road_count']} park={st['parking_count']}"
+            )
+            cv2.putText(img, text, (18, y), cv2.FONT_HERSHEY_SIMPLEX, 0.58, color, 2)
+            y += 25
 
     if str(traffic_stats["left"]["traffic_state"]) == "heavy":
         cv2.putText(img, "HEAVY LEFT", (18, h - 30), cv2.FONT_HERSHEY_SIMPLEX, 0.9, HEAVY_BGR, 3)

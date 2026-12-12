@@ -60,7 +60,7 @@ METERS_PER_DEGREE = 111132.0
 # Single-frame aggregation settings.
 # MIN_VOTES = 1 is the pure single-frame variant: one valid frame can create an occupied cluster.
 SINGLE_FRAME_MIN_VOTES_PER_CLUSTER = 1
-SINGLE_FRAME_CLUSTER_EPS_METERS = 3.3
+SINGLE_FRAME_CLUSTER_EPS_METERS = 2.5
 SINGLE_FRAME_CLUSTER_MIN_SAMPLES = 1
 SINGLE_FRAME_MAX_CLUSTER_SPAN_M = 15.0
 
